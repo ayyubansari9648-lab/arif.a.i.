@@ -138,10 +138,24 @@ function send(){
     addMessage(message, "user");
     input.value = "";
 
-    addMessage(
-        "AI connection pending. Connect an AI model to get intelligent answers.",
-        "ai"
-    );
+    let reply = "Abhi mera AI connection nahi hua hai.";
+
+const question = message.toLowerCase();
+
+if (question.includes("hello") || question.includes("hi")) {
+    reply = "Hello! Main ARIF AI hoon. Kaise madad karun?";
+}
+else if (question.includes("your name")) {
+    reply = "My name is ARIF AI.";
+}
+else if (question.includes("how are you")) {
+    reply = "I am ready to help you!";
+}
+else if (question.includes("thank")) {
+    reply = "You're welcome!";
+}
+
+addMessage(reply, "ai");
 }
 
 function newChat(){
